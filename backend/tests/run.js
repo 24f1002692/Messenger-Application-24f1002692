@@ -13,6 +13,17 @@ if(!url || !new URL(url).pathname.includes("test")){
     process.exit(1);
 }
 
+const migrate = spawnSync("npx", ["prisma", "migrate", "deploy"], {
+    stdio: 'inherit',
+    shell: true,
+    env: { ...process.env, DATABASE_URL: url },
+});
+
+if (migrate.status !== 0) {
+    console.error('Could not apply migrations to the test database.');
+    process.exit(migrate.status ?? 1);
+}
+
 const result = spawnSync(
     process.execPath,
     ["--import", "./tests/setup.js", "--test", "--test-concurrency=1", "tests/**/*.test.js"],

@@ -17,3 +17,5 @@ Thumbs.db
 
 # editor
 .vscode/
+
+backend/src/generated/
