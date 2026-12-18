@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { getPool } from "../lib/db.js";
+import { getMyPrismaClient } from "../lib/prisma.js";
 
 const router = Router();
 
@@ -16,7 +16,7 @@ router.get("/db", async(req, res) => {
     try {
         // SELECT 1 is the cheapest possible SQL query for connection test.
         // It reads no table, and it just returns the number 1 if pg can hit database and ran query.
-        await getPool().query("SELECT 1");
+        await getMyPrismaClient().$queryRaw`SELECT 1`;
         res.json({ ok: true });
     }catch(err){
         console.error("DB health check failed : ", err.message);

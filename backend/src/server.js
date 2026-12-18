@@ -1,7 +1,7 @@
 import http from "node:http";
 import { createApp } from "./app.js";
 import { config } from "./config.js";
-import { closePool } from "./lib/db.js";
+import { disconnectMyPrismaClient } from "./lib/prisma.js";
 import { startKeepAlive } from "./cron/keepAlive.js";
 
 const server = http.createServer(createApp());
@@ -13,7 +13,7 @@ server.listen(config.port, "0.0.0.0", () => {
 
 const shutdown = () => {
     server.close(async() => {
-        await closePool();
+        await disconnectMyPrismaClient();
         process.exit(0);
     });
 };
