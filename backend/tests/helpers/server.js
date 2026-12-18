@@ -6,7 +6,7 @@
 
 import http from "node:http";
 import { createApp } from "../../src/app.js";
-import { closePool } from "../../src/lib/db.js";
+import { disconnectMyPrismaClient } from "../../src/lib/prisma.js";
 
 export async function startServerForTesting() {
     const server = http.createServer(createApp());
@@ -33,7 +33,7 @@ export async function startServerForTesting() {
     async function close() {
         server.closeAllConnections();
         await new Promise((resolve) => server.close(resolve));
-        await closePool();
+        await disconnectMyPrismaClient();
     }
 
     return { request, close };
