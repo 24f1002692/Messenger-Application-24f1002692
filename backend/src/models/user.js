@@ -1,4 +1,3 @@
-import { use } from "react";
 import { getMyPrismaClient } from "../lib/prisma.js";
 
 export function toPublicUser(user){
