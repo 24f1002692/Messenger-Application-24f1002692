@@ -25,3 +25,6 @@
 //         pool = undefined;
 //     }
 // }
+
+
+// pg setup is replaced by prisma in prisma-setup and pg is uninstalled
