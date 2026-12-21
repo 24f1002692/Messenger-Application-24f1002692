@@ -15,7 +15,7 @@ echo [3/3] Starting the PROD image at http://localhost:3000
 echo Press Ctrl+C to stop it.
 echo.
 docker rm -f messenger-backend-production >nul 2>&1
-docker run --rm --name messenger-backend-production -p 3000:3000 -e DATABASE_URL=postgres://messenger:messenger@host.docker.internal:5433/messenger %IMAGE%
+docker run --rm --name messenger-backend-production -p 3000:3000 -e DATABASE_URL=postgres://messenger:messenger@host.docker.internal:5433/messenger -e JWT_SECRET=local-only-secret-at-least-32-characters-long -e COOKIE_SECURE=false -e RATE_LIMIT_SIGNIN_MAX=1000 -e RATE_LIMIT_SIGNUP_MAX=1000 %IMAGE%
 exit /b 0
 
 :fail
