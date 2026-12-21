@@ -109,4 +109,7 @@ echo [29] cleanup: signin as curlother, then delete it (expect 200, 200)
 curl -s -w " -> HTTP %%{http_code}\n" -c "%JAR%" -X POST "%BASE%/api/auth/signin" %JSON% -d "{\"identifier\":\"other2@example.com\",\"password\":\"secret123\"}"
 curl -s -w " -> HTTP %%{http_code}\n" -b "%JAR%" -X DELETE "%BASE%/api/auth/me" %JSON% -d "{\"password\":\"secret123\"}"
 echo.
+echo [30] signin request from an unknown website (expect 403)
+curl -s -w " -> HTTP %%{http_code}\n" -X POST "%BASE%/api/auth/signin" %JSON% -H "Origin: https://evil.example" -d "{\"identifier\":\"curltest@example.com\",\"password\":\"secret123\"}"
+echo.
 echo Done.

@@ -11,6 +11,7 @@ import { createSession, deleteSession } from '../models/session.js';
 import { hashPassword, verifyPassword, burnPasswordCheck } from '../lib/password.js';
 import { normalizePhone } from '../lib/phone.js';
 import { signToken, verifyToken, setAuthCookie, clearAuthCookie, COOKIE_NAME } from '../lib/token.js';
+import { signinLimiter, signupLimiter } from "../middleware/rateLimit.js";
 
 const router = Router();
 const FIELD_LABELS = { 
@@ -19,7 +20,7 @@ const FIELD_LABELS = {
     phone: 'Phone number' 
 };
 
-router.post("/signup", validateBody(signupSchema), async(req, res) => {
+router.post("/signup", signupLimiter, validateBody(signupSchema), async(req, res) => {
     const { username, email, phone, password } = req.body;
     try{
         const passwordHash = await hashPassword(password);
@@ -42,7 +43,7 @@ router.post("/signup", validateBody(signupSchema), async(req, res) => {
     }
 });
 
-router.post("/signin", validateBody(signinSchema), async(req, res) => {
+router.post("/signin", signinLimiter, validateBody(signinSchema), async(req, res) => {
     const { identifier, password } = req.body;
     const isEmail = identifier.includes("@");
     const row = await findForLogin({
