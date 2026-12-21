@@ -13,5 +13,8 @@ Object.assign(process.env, {
     BCRYPT_ROUNDS: "4",
     DEFAULT_PHONE_COUNTRY: 'IN',
     COOKIE_SECURE: 'false',
-    COOKIE_SAMESITE: 'lax'
+    COOKIE_SAMESITE: 'lax',
+    TRUST_PROXY: "0",
+    RATE_LIMIT_SIGNIN_MAX: "1000",   // high, so normal tests never hit it (rateLimit.test.js sets its own)
+    RATE_LIMIT_SIGNUP_MAX: '1000'
 });
