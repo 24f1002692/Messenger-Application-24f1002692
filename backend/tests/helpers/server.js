@@ -6,7 +6,18 @@
 
 import http from "node:http";
 import { createApp } from "../../src/app.js";
-import { disconnectMyPrismaClient } from "../../src/lib/prisma.js";
+import { getMyPrismaClient, disconnectMyPrismaClient } from "../../src/lib/prisma.js";
+
+export const validUser = {
+    username: "jigyasa",
+    email: "jigyasa@gmail.com",
+    phone: "9876543210",
+    password: "secret123"
+}
+
+export async function resetDb() {
+    return await getMyPrismaClient().user.deleteMany();
+}
 
 export async function startServerForTesting() {
     const server = http.createServer(createApp());
@@ -14,20 +25,42 @@ export async function startServerForTesting() {
     const { port } = server.address();
     const testingBaseUrl = `http://127.0.0.1:${port}`;
 
-    async function request(method, path, { body, headers = {} } = {}){
+    async function request(method, path, { body, cookie, headers = {} } = {}){
         const res = await fetch(testingBaseUrl+path, {
             method,
             headers: {
                 ...headers,
                 ...(body !== undefined && { "content-Type": "application/json" }),
+                ...(cookie && { Cookie: cookie })
             },
             body: typeof body === "string" ? body : body && JSON.stringify(body),
         });
 
+        const setCookie = res.headers.get("set-cookie");
         return {
             status: res.status,
-            body: await res.json()
+            body: await res.json(),
+            setCookie,           // the whole Set-Cookie header
+            cookie: setCookie?.split(';')[0],
         };
+    }
+
+    async function createSignedInUser(data = validUser) {
+        await request("POST", "/api/auth/signup", {
+            body: data
+        });
+
+        const res = await request("POST", "/api/auth/signin", {
+            body: {
+                identifier: data.email,
+                password: data.password
+            }
+        });
+
+        return {
+            user: res.body.user,
+            cookie: res.cookie
+        }
     }
 
     async function close() {
@@ -36,5 +69,5 @@ export async function startServerForTesting() {
         await disconnectMyPrismaClient();
     }
 
-    return { request, close };
+    return { request, createSignedInUser, close };
 }
