@@ -1,1 +1,76 @@
 @import "tailwindcss";
+
+@theme {
+    @keyframes fade-up {
+        from {
+            opacity: 0;
+            transform: translateY(14px);  /* +ve y is in downward direction */
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes pop {
+        from {
+            opacity: 0;
+            transform: translateY(4px) scale(0.96);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    @keyframes toast-in {
+        from {
+            opacity: 0;
+            transform: translateX(120%);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes toast-out {
+        from {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        to {
+            opacity: 0;
+            transform: translateX(120%);
+        }
+    }
+
+    --color-brand: #5b45e0;
+    --color-brand-light: #7c6cf6;
+    --color-brand-dark: #4332b8;
+    --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+    --animate-fade-up: fade-up 0.6s ease-out both;
+    --animate-toast-in: toast-in 0.4s cubic-bezier(0.21, 1.02, 0.73, 1) both;   /* cubic-bezier() is a CSS timing function that controls the speed of an animation over time like we use ease-in things */
+    --animate-toast-out: toast-out 0.3s ease-in both;
+    --animate-pop: pop 0.2s ease-out both;
+}
+
+input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px #fff inset;
+    -webkit-text-fill-color: #18181b;
+    transition: background-color 9999s ease-out;
+}
+
+/* Hide scrollbar globally while keeping scrolling enabled */
+* {
+    scrollbar-width: none;       /* Firefox */
+    -ms-overflow-style: none;    /* Internet Explorer / Edge */
+}
+
+*::-webkit-scrollbar {
+    display: none;               /* Chrome, Safari, Edge */
+}

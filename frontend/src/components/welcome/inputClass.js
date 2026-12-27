@@ -1,0 +1,1 @@
+export const inputClass = "w-full rounded-xl border border-zinc-300 px-4 py-3 text-sm outline-none placeholder:text-zinc-400 focus:border-brand focus:ring-1 focus:ring-brand";
