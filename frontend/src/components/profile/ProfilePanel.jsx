@@ -48,6 +48,14 @@ export default function ProfilePanel({ user, status, onStatusChange }) {
                     onConfirm={deleteAccount}
                 />
             )}
+
+            {aboutOpen && (
+                <AboutModal
+                    initial={status}
+                    onCloseAbout={() => setAboutOpen(false)}
+                    onSaveAbout={(value) => { onStatusChange(value); setAboutOpen(false); }}
+                />
+            )}
         </section>
     );
 }
