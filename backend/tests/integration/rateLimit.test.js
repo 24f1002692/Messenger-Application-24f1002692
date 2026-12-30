@@ -56,4 +56,24 @@ describe("signup and signin rate limit", () => {
         assert.equal(blocked.status, 429);
         assert.equal(blocked.body.error, 'Too many signup attempts, try again later');
     });
+
+    it("blocks password guessing on account deletion", async() => {
+        const { createSession } = await import("../../src/models/session.js");
+        const { signToken, COOKIE_NAME } = await import('../../src/lib/token.js');
+        const { getMyPrismaClient } = await import('../../src/lib/prisma.js');
+
+        const user = await getMyPrismaClient().user.findUnique({
+            where: {
+                email: validUser.email
+            }
+        });
+
+        const cookie = `${COOKIE_NAME}=${signToken(user, await createSession(user.id))}`;
+        const remove = (password) => app.request('DELETE', '/api/auth/me', { body: { password }, cookie });
+
+        for (let i = 0; i < 3; i++) {
+            assert.equal((await remove('wrong-pass1')).status, 403);
+        }
+        assert.equal((await remove(validUser.password)).status, 429);   // even the right one has to wait
+    });
 })

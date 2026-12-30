@@ -1,6 +1,16 @@
 @import "tailwindcss";
 
 @theme {
+    @keyframes loader {
+        from {
+            transform: translateX(-100%);
+        }
+
+        to {
+            transform: translateX(200%);
+        }
+    }
+
     @keyframes fade-up {
         from {
             opacity: 0;
@@ -57,6 +67,7 @@
     --animate-toast-in: toast-in 0.4s cubic-bezier(0.21, 1.02, 0.73, 1) both;   /* cubic-bezier() is a CSS timing function that controls the speed of an animation over time like we use ease-in things */
     --animate-toast-out: toast-out 0.3s ease-in both;
     --animate-pop: pop 0.2s ease-out both;
+    --animate-loader: loader 1.2s ease-in-out infinite;
 }
 
 input:-webkit-autofill {
