@@ -1,7 +1,7 @@
 import { Navigate, Route, Routes } from "react-router";
 import { ProtectedRoute, PublicOnlyRoute } from "./components/RouteGuards.jsx";
 import AuthLayout from "./layouts/AuthLayout.jsx";
-import Home from "./pages/Home.jsx";
+import HaloChat from "./pages/HaloChat.jsx";
 import SignUp from "./pages/SignUp.jsx";
 import SignIn from "./pages/SignIn.jsx";
 import Welcome from "./pages/Welcome.jsx";
@@ -10,7 +10,8 @@ export default function App () {
   return (
     <Routes>
       <Route element={<ProtectedRoute/>}>
-        <Route path="/" element={<Home></Home>}></Route>
+        <Route path="/" element={<Navigate to="/halochat" replace />} />
+        <Route path="/halochat" element={<HaloChat />} />
       </Route>
       <Route element={<PublicOnlyRoute/>}>
         <Route element={<AuthLayout />}>
@@ -19,7 +20,7 @@ export default function App () {
           <Route path="/welcome" element={<Welcome />} />
         </Route>
       </Route>
-      <Route path="*" element={<Navigate to="/" replace />}></Route>
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
