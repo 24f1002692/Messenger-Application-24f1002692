@@ -11,7 +11,7 @@ import { createSession, deleteSession } from '../models/session.js';
 import { hashPassword, verifyPassword, burnPasswordCheck } from '../lib/password.js';
 import { normalizePhone } from '../lib/phone.js';
 import { signToken, verifyToken, setAuthCookie, clearAuthCookie, COOKIE_NAME } from '../lib/token.js';
-import { signinLimiter, signupLimiter } from "../middleware/rateLimit.js";
+import { signinLimiter, signupLimiter, deleteAccountLimiter } from "../middleware/rateLimit.js";
 
 const router = Router();
 const FIELD_LABELS = { 
@@ -106,7 +106,7 @@ router.patch("/me", requireAuth, validateBody(updateProfileSchema), async(req, r
     }
 });
 
-router.delete("/me", requireAuth, validateBody(deleteAccountSchema), async(req, res) => {
+router.delete("/me", deleteAccountLimiter, requireAuth, validateBody(deleteAccountSchema), async(req, res) => {
     const hash = await getPasswordHash(req.user.id);
     const ok = hash != null && await verifyPassword(req.body.password, hash);
     if(!ok){
